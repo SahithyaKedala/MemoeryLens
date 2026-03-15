@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoryLens</title>
+    <meta name="description" content="Upload images and videos to generate stories, captions, and more using AI.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <h1>Memory<span>Lens</span></h1>
+            <p>Transform your media into captivating stories and insights.</p>
+        </header>
+
+        <section class="upload-section">
+            <div class="drop-zone" id="dropZone">
+                <span class="drop-icon">✨</span>
+                <span class="drop-text">Drag & drop your media here (Up to 5)</span>
+                <span class="drop-hint">or click to browse files</span>
+                <input type="file" id="mediaInput" accept="image/*,video/*" multiple hidden>
+            </div>
+            <div id="previewContainer" class="preview-container hidden">
+                <div class="preview-grid" id="previewGrid">
+                    <!-- Previews will go here -->
+                </div>
+                <!-- Action button to add more or clear -->
+                <div class="preview-actions">
+                    <button class="add-more-btn" id="addMoreBtn" title="Add more media">+</button>
+                    <button class="remove-all-btn" id="removeAllBtn" title="Remove all media">Remove All</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="options-section">
+            <h2>Select AI Action</h2>
+            <div class="action-cards">
+                <label class="action-card">
+                    <input type="radio" name="ai_action" value="story" checked>
+                    <div class="card-content">
+                        <span class="card-icon">📖</span>
+                        <span class="card-title">Generate Story</span>
+                        <span class="card-desc">Weave a creative tale based on the visual.</span>
+                    </div>
+                </label>
+                <label class="action-card">
+                    <input type="radio" name="ai_action" value="caption">
+                    <div class="card-content">
+                        <span class="card-icon">💬</span>
+                        <span class="card-title">Write Caption</span>
+                        <span class="card-desc">Perfect for social media posts.</span>
+                    </div>
+                </label>
+                <label class="action-card">
+                    <input type="radio" name="ai_action" value="tags">
+                    <div class="card-content">
+                        <span class="card-icon">🏷️</span>
+                        <span class="card-title">Generate Tags</span>
+                        <span class="card-desc">Extract relevant keywords & hashtags.</span>
+                    </div>
+                </label>
+                <label class="action-card">
+                    <input type="radio" name="ai_action" value="analyze">
+                    <div class="card-content">
+                        <span class="card-icon">🔍</span>
+                        <span class="card-title">Deep Analyze</span>
+                        <span class="card-desc">Detailed breakdown of objects and scenes.</span>
+                    </div>
+                </label>
+            </div>
+        </section>
+
+        <div class="action-wrapper">
+            <button id="generateBtn" class="generate-btn" disabled>
+                <span class="btn-text">Inspire Me</span>
+                <span class="btn-loader hidden"></span>
+            </button>
+        </div>
+
+        <section id="resultSection" class="result-section hidden">
+            <div class="result-header">
+                <h3>Result</h3>
+                <button class="copy-btn" id="copyBtn" title="Copy to clipboard">📋</button>
+            </div>
+            <div class="result-content" id="resultContent">
+                <!-- Generated content will appear here -->
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
