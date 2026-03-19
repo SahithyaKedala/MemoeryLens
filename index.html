@@ -85,11 +85,34 @@
 
         <section id="resultSection" class="result-section hidden">
             <div class="result-header">
-                <h3>Result</h3>
-                <button class="copy-btn" id="copyBtn" title="Copy to clipboard">📋</button>
+                <h3 id="resultLabel">Result</h3>
+                <div class="result-actions">
+                    <button class="copy-btn" id="copyBtn" title="Copy to clipboard">📋</button>
+                </div>
             </div>
             <div class="result-content" id="resultContent">
                 <!-- Generated content will appear here -->
+            </div>
+            <!-- Text-to-Speech Player -->
+            <div class="tts-player hidden" id="ttsPlayer">
+                <div class="tts-controls">
+                    <button class="tts-btn" id="ttsPlayBtn" title="Play">▶ Listen</button>
+                    <button class="tts-btn tts-pause" id="ttsPauseBtn" title="Pause" disabled>⏸ Pause</button>
+                    <button class="tts-btn tts-stop" id="ttsStopBtn" title="Stop" disabled>⏹ Stop</button>
+                    <div class="tts-speed">
+                        <label for="ttsSpeed">Speed:</label>
+                        <select id="ttsSpeed">
+                            <option value="0.75">0.75x</option>
+                            <option value="1" selected>1x</option>
+                            <option value="1.25">1.25x</option>
+                            <option value="1.5">1.5x</option>
+                            <option value="2">2x</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="tts-progress-bar">
+                    <div class="tts-progress" id="ttsProgress"></div>
+                </div>
             </div>
         </section>
     </main>
